@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>Supervision - pop-os</title>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --fg:#1d2330; --muted:#667085; --line:#e4e7ec;
+  --ok:#12805c; --warning:#b54708; --critical:#c01048; --unknown:#5d6b98; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0f1218; --card:#181c25; --fg:#e6e9ef; --muted:#98a2b3; --line:#2a3040;
+    --ok:#3ccb7f; --warning:#fdb022; --critical:#f97066; --unknown:#9aa4c7; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+h1 { font-size:22px; margin:0; }
+h2 { font-size:16px; margin:32px 0 10px; }
+.meta { color:var(--muted); font-size:13px; }
+.global { padding:6px 14px; border-radius:999px; font-weight:700; color:#fff; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:20px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+.card b { display:block; font-size:26px; }
+.wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td:last-child { white-space:normal; }
+th { color:var(--muted); font-weight:600; }
+tr:last-child td { border-bottom:0; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.badge { font-weight:700; font-size:12px; }
+.ok .badge, .ok b { color:var(--ok); }   .bg-ok { background:var(--ok); }
+.warning .badge, .warning b { color:var(--warning); } .bg-warning { background:var(--warning); }
+.critical .badge, .critical b { color:var(--critical); } .bg-critical { background:var(--critical); }
+.unknown .badge, .unknown b { color:var(--unknown); } .bg-unknown { background:var(--unknown); }
+.empty { padding:16px; color:var(--muted); }
+footer { margin-top:32px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Supervision - pop-os</h1>
+    <div class="meta">Dernier relevé : 2026-11-17T20:07:12+0000 · actualisation toutes les 60 s</div>
+  </div>
+  <span class="global bg-ok">OK</span>
+</header>
+<section class="cards">
+  <div class="card ok">OK<b>10</b></div>
+  <div class="card warning">WARNING<b>0</b></div>
+  <div class="card critical">CRITICAL<b>0</b></div>
+  <div class="card unknown">UNKNOWN<b>0</b></div>
+</section>
+<h2>État courant</h2>
+<div class="wrap"><table>
+<thead><tr><th>Statut</th><th>Type</th><th>Contrôle</th><th class="num">Valeur</th><th>Détail</th></tr></thead>
+<tbody>
+<tr class="ok"><td><span class="badge">OK</span></td><td>disk</td><td>/</td><td class="num">6 %</td><td>occupation du système de fichiers</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>disk</td><td>/home</td><td class="num">6 %</td><td>occupation du système de fichiers</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>memory</td><td>ram</td><td class="num">21 %</td><td>mémoire utilisée</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>load</td><td>cpu</td><td class="num">0.09 </td><td>charge 1 min 1.10 sur 12 cœur(s)</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>http</td><td>llama-cpp</td><td class="num">0 ms</td><td>HTTP 200 (http://127.0.0.1:8080/health)</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>http</td><td>ollama</td><td class="num">0 ms</td><td>HTTP 200 (http://127.0.0.1:11434/)</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>systemd</td><td>ssh</td><td class="num">-</td><td>unité ssh : active</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>systemd</td><td>tailscale</td><td class="num">-</td><td>unité tailscaled : active</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>systemd</td><td>nfs</td><td class="num">-</td><td>unité nfs-server : active</td></tr>
+<tr class="ok"><td><span class="badge">OK</span></td><td>systemd</td><td>apache</td><td class="num">-</td><td>unité apache2 : active</td></tr>
+</tbody></table></div>
+<h2>Derniers incidents (50 au plus)</h2>
+<div class="wrap"><table>
+<thead><tr><th>Horodatage</th><th>Statut</th><th>Type</th><th>Contrôle</th><th class="num">Valeur</th><th>Détail</th></tr></thead>
+<tbody>
+<tr class="critical"><td>2026-11-17T19:55:34+0000</td><td><span class="badge">CRITICAL</span></td><td>systemd</td><td>apache</td><td class="num"></td><td>unité apache2 : inactive</td></tr>
+<tr class="critical"><td>2026-11-17T19:53:01+0000</td><td><span class="badge">CRITICAL</span></td><td>systemd</td><td>apache</td><td class="num"></td><td>unité apache2 : inactive</td></tr>
+<tr class="critical"><td>2026-11-17T19:47:10+0000</td><td><span class="badge">CRITICAL</span></td><td>systemd</td><td>apache</td><td class="num"></td><td>unité apache2 : inactive</td></tr>
+<tr class="critical"><td>2026-11-17T19:47:09+0000</td><td><span class="badge">CRITICAL</span></td><td>systemd</td><td>apache</td><td class="num"></td><td>unité apache2 : inactive</td></tr>
+<tr class="critical"><td>2026-11-17T19:46:08+0000</td><td><span class="badge">CRITICAL</span></td><td>systemd</td><td>apache</td><td class="num"></td><td>unité apache2 : inactive</td></tr>
+</tbody></table></div>
+<footer>Généré par supervision.sh 1.0.0 · historique : exemples/donnees/releves.csv (rétention 30 jours)</footer>
+</main>
+</body>
+</html>

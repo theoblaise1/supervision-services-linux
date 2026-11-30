@@ -1,0 +1,36 @@
+$ ./supervision.sh -c exemples/configurations/poste-complet.conf
+2026-11-17T20:45:17+0000 [INFO] début de la supervision (supervision.sh 1.2.0, configuration exemples/configurations/poste-complet.conf)
+OK       disk    /                       5 %   occupation du système de fichiers
+OK       disk    /home                   5 %   occupation du système de fichiers
+OK       memory  ram                    21 %   mémoire utilisée
+OK       load    cpu                  0.02     charge 1 min 0.20 sur 12 cœur(s)
+OK       gpu     gpu0-vram              73 %   NVIDIA GeForce RTX 3060 : VRAM 8955/12288 Mio, utilisation 0 %
+OK       gpu     gpu0-temp              55     NVIDIA GeForce RTX 3060 : température 55 °C
+OK       gpu     gpu1-vram              68 %   NVIDIA GeForce RTX 3060 : VRAM 8343/12288 Mio, utilisation 0 %
+OK       gpu     gpu1-temp              57     NVIDIA GeForce RTX 3060 : température 57 °C
+OK       login   sessions                3     3 session(s) ouverte(s) : theo@192.168.1.178, theo@192.168.1.25
+OK       login   derniere                -     theo depuis 192.168.1.25 (pts/2) le 2026-11-17T20:16:40+00:00, en cours
+OK       login   echecs-ssh              0     0 échec(s) d'authentification SSH sur 24 h
+OK       http    llama-cpp               0 ms  HTTP 200 (http://127.0.0.1:8080/health)
+OK       http    ollama                  0 ms  HTTP 200 (http://127.0.0.1:11434/)
+OK       systemd ssh                     -     unité ssh : active
+OK       systemd tailscale               -     unité tailscaled : active
+OK       http    page-web                0 ms  HTTP 200 (http://127.0.0.1/supervision/)
+OK       systemd apache                  -     unité apache2 : active
+2026-11-17T20:45:17+0000 [INFO] 17 relevé(s) ajouté(s) à exemples/donnees/releves.csv
+2026-11-17T20:45:17+0000 [INFO] page HTML générée : /var/www/html/supervision/index.html
+SUPERVISION OK - 17 OK, 0 WARNING, 0 CRITICAL, 0 UNKNOWN | 'disk_/'=5%;80;90 'disk_/home'=5%;80;90 'memory_ram'=21%;85;95 'load_cpu'=0.02;1.5;3.0 'gpu_gpu0-vram'=73%;90;98 'gpu_gpu0-temp'=55;80;90 'gpu_gpu1-vram'=68%;90;98 'gpu_gpu1-temp'=57;80;90 'login_sessions'=3;; 'login_echecs-ssh'=0;5;20 'http_llama-cpp'=0ms;1000;3000 'http_ollama'=0ms;1000;3000 'http_page-web'=0ms;1000;3000
+2026-11-17T20:45:17+0000 [INFO] fin de la supervision : état global OK
+[code de retour : 0]
+
+$ curl -sI http://127.0.0.1/supervision/
+HTTP/1.1 200 OK
+Date: Tue, 17 Nov 2026 20:45:17 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Last-Modified: Tue, 17 Nov 2026 20:45:17 GMT
+ETag: W/"2225-6607ef8da070e"
+Accept-Ranges: bytes
+Content-Length: 8741
+Vary: Accept-Encoding
+Content-Type: text/html
+

@@ -1,0 +1,7 @@
+$ ./supervision.sh -c exemples/exemple.conf -s llama-cpp
+2026-11-17T19:47:09+0000 [INFO] début de la supervision (supervision.sh 1.0.0, configuration exemples/exemple.conf)
+OK       http    llama-cpp               0 ms  HTTP 200 (http://127.0.0.1:8080/health)
+2026-11-17T19:47:09+0000 [INFO] 1 relevé(s) ajouté(s) à exemples/donnees/releves.csv
+SUPERVISION OK - 1 OK, 0 WARNING, 0 CRITICAL, 0 UNKNOWN | 'http_llama-cpp'=0ms;1000;3000
+2026-11-17T19:47:09+0000 [INFO] fin de la supervision : état global OK
+[code de retour : 0]

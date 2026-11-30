@@ -1,0 +1,19 @@
+[Unit]
+Description=Supervision des services auto-hébergés (supervision.sh)
+Documentation=file:///opt/supervision/README.md
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/supervision.sh -c /etc/supervision/supervision.conf
+# Les codes 1 (WARNING) et 2 (CRITICAL) sont des résultats de supervision
+# normaux : l'unité n'est pas marquée en échec. Seul 3 (UNKNOWN) l'est.
+SuccessExitStatus=1 2
+# Durcissement : le script n'écrit que dans ses propres répertoires.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/supervision /var/log/supervision /run/lock /var/www/html/supervision
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+Nice=10

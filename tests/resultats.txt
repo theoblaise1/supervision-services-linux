@@ -1,0 +1,147 @@
+Tests de supervision.sh (serveur HTTP de test sur le port 29978)
+
+1. Interface et options
+  OK    -h affiche l'aide (code 0)
+  OK    l'aide est écrite sur stderr
+  OK    rien sur stdout avec -h
+  OK    -V affiche la version (code 0)
+  OK    la version est sur stdout
+  OK    option inconnue refusée (code 3)
+  OK    message d'erreur explicite
+  OK    -c sans argument refusé (code 3)
+  OK    argument positionnel inattendu refusé (code 3)
+
+2. Validation de la configuration
+  OK    fichier de configuration absent (code 3)
+  OK    message : configuration introuvable
+  OK    clé inconnue refusée (code 3)
+  OK    seuil non numérique refusé (code 3)
+  OK    pourcentage > 100 refusé (code 3)
+  OK    seuil d'avertissement > seuil critique refusé (code 3)
+  OK    message : ordre des seuils
+  OK    type de service inconnu refusé (code 3)
+  OK    service en double refusé (code 3)
+  OK    URL non http(s) refusée (code 3)
+  OK    paramètre obligatoire manquant (code 3)
+  OK    la configuration n'est jamais exécutée
+
+3. Exécution nominale
+  OK    tous les contrôles OK -> code 0 (code 0)
+  OK    synthèse Nagios sur stdout
+  OK    temps de réponse HTTP mesuré
+  OK    unité systemd active
+  OK    conteneur Docker sain
+  OK    occupation disque relevée
+  OK    mémoire relevée
+  OK    charge relevée
+  OK    données de performance
+  OK    aucun message de journal sur stdout
+  OK    aucune donnée sur stderr
+  OK    journal horodaté avec niveau
+  OK    fichier CSV créé
+  OK    en-tête CSV
+  OK    6 relevés + en-tête dans le CSV
+  OK    page HTML générée
+  OK    statut global OK dans la page
+  OK    journal fichier écrit
+  OK    état mémorisé pour le prochain passage
+  OK    fichiers temporaires supprimés
+  OK    2e passage : relevés ajoutés à la suite
+  OK    -v active les messages DEBUG
+
+4. Détection des anomalies et codes de retour
+  OK    service HTTP injoignable -> CRITICAL (2) (code 2)
+  OK    cause affichée
+  OK    réponse HTTP 404 -> WARNING (1) (code 1)
+  OK    temps de réponse au-dessus du seuil -> WARNING (code 1)
+  OK    seuil disque d'avertissement franchi -> WARNING (code 1)
+  OK    seuil mémoire critique franchi -> CRITICAL (code 2)
+  OK    seuil de charge critique franchi -> CRITICAL (code 2)
+  OK    chemin disque inexistant -> UNKNOWN (code 3)
+  OK    unité systemd inactive -> CRITICAL (code 2)
+  OK    conteneur unhealthy -> CRITICAL (code 2)
+  OK    conteneur en démarrage -> WARNING (code 1)
+  OK    conteneur arrêté -> CRITICAL (code 2)
+  OK    conteneur inexistant -> CRITICAL (code 2)
+  OK    démon Docker inaccessible -> UNKNOWN (code 3)
+  OK    agrégation : CRITICAL l'emporte sur WARNING et UNKNOWN (code 2)
+
+4 bis. GPU NVIDIA (nvidia-smi)
+  OK    GPU_CHECK absent : aucun contrôle GPU
+  OK    GPU nominaux -> code 0 (code 0)
+  OK    VRAM du GPU 0 relevée (4000/12000 Mio = 33 %)
+  OK    température du GPU 1 relevée
+  OK    données de performance GPU
+  OK    VRAM au-dessus du seuil d'avertissement -> WARNING (code 1)
+  OK    température critique -> CRITICAL (code 2)
+  OK    le GPU en surchauffe est identifié
+  OK    pilote NVIDIA inaccessible -> UNKNOWN (code 3)
+  OK    GPU_CHECK=yes sans seuils refusé (code 3)
+  OK    seuils de température GPU inversés refusés (code 3)
+  OK    GPU_CHECK invalide refusé (code 3)
+
+4 ter. Dernières connexions et échecs SSH
+  OK    LOGIN_CHECK absent : aucun contrôle des connexions
+  OK    connexions nominales -> code 0 (code 0)
+  OK    sessions ouvertes relevées (who)
+  OK    dernière connexion relevée (last)
+  OK    aucun échec SSH
+  OK    section « Dernières connexions » dans la page
+  OK    connexion locale affichée comme « local »
+  OK    les redémarrages sont exclus de la liste
+  OK    LOGIN_HISTORY limite le nombre de connexions affichées
+  OK    6 échecs SSH (seuil 5) -> WARNING (code 1)
+  OK    adresse la plus active identifiée
+  OK    25 échecs SSH (seuil 20) -> CRITICAL (code 2)
+  OK    journal système non lisible -> UNKNOWN (pas de faux 0) (code 3)
+  OK    LOGIN_CHECK=yes sans paramètres refusé (code 3)
+  OK    seuils d'échecs SSH inversés refusés (code 3)
+
+5. Mode simulation (-n)
+  OK    les contrôles sont effectués en simulation (code 2)
+  OK    le mode simulation est annoncé
+  OK    aucun CSV écrit
+  OK    aucune page HTML écrite
+  OK    aucun état écrit
+  OK    aucun journal fichier écrit
+  OK    aucune alerte diffusée vers syslog
+
+6. Verrou d'instance unique
+  OK    deuxième instance refusée -> UNKNOWN (code 3)
+  OK    message : instance déjà en cours
+  OK    le verrou est libéré après la fin de l'autre instance (code 0)
+
+7. Alertes sur changement d'état
+  OK    état initial OK : pas d'alerte
+  OK    passage OK -> CRITICAL alerté
+  OK    alerte copiée dans syslog
+  OK    état inchangé : pas de nouvelle alerte (anti-spam)
+  OK    retour à la normale alerté
+  OK    un webhook en échec n'interrompt pas la supervision (code 2)
+  OK    échec du webhook journalisé
+
+8. Rétention de l'historique
+  OK    simulation : purge annoncée
+  OK    simulation : rien n'est supprimé
+  OK    relevé de plus de 7 jours purgé
+  OK    relevé récent conservé
+  OK    en-tête conservé
+
+9. Option -s (un seul service)
+  OK    -s apache (code 0)
+  OK    le service demandé est contrôlé
+  OK    les autres contrôles sont ignorés
+  OK    -s avec un service absent de la configuration (code 3)
+
+10. Page HTML
+  OK    statut global CRITICAL dans la page
+  OK    section historique des incidents
+  OK    l'incident apparaît dans l'historique
+  OK    rafraîchissement configurable
+
+11. Qualité
+  OK    ShellCheck : aucune remarque sur supervision.sh
+  OK    syntaxe bash valide (bash -n)
+  OK    main "$@" en dernière ligne
+
+Bilan : 118 réussi(s), 0 échec(s), 0 sauté(s)

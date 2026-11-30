@@ -1,0 +1,18 @@
+$ ./supervision.sh -c exemples/exemple.conf
+2026-11-17T20:07:12+0000 [INFO] début de la supervision (supervision.sh 1.0.0, configuration exemples/exemple.conf)
+OK       disk    /                       6 %   occupation du système de fichiers
+OK       disk    /home                   6 %   occupation du système de fichiers
+OK       memory  ram                    21 %   mémoire utilisée
+OK       load    cpu                  0.09     charge 1 min 1.10 sur 12 cœur(s)
+OK       http    llama-cpp               0 ms  HTTP 200 (http://127.0.0.1:8080/health)
+OK       http    ollama                  0 ms  HTTP 200 (http://127.0.0.1:11434/)
+OK       systemd ssh                     -     unité ssh : active
+OK       systemd tailscale               -     unité tailscaled : active
+OK       systemd nfs                     -     unité nfs-server : active
+OK       systemd apache                  -     unité apache2 : active
+2026-11-17T20:07:12+0000 [ALERT] RETABLI systemd:apache : CRITICAL -> OK (unité apache2 : active)
+2026-11-17T20:07:12+0000 [INFO] 10 relevé(s) ajouté(s) à exemples/donnees/releves.csv
+2026-11-17T20:07:12+0000 [INFO] page HTML générée : exemples/donnees/index.html
+SUPERVISION OK - 10 OK, 0 WARNING, 0 CRITICAL, 0 UNKNOWN | 'disk_/'=6%;80;90 'disk_/home'=6%;80;90 'memory_ram'=21%;85;95 'load_cpu'=0.09;1.5;3.0 'http_llama-cpp'=0ms;1000;3000 'http_ollama'=0ms;1000;3000
+2026-11-17T20:07:12+0000 [INFO] fin de la supervision : état global OK
+[code de retour : 0]
